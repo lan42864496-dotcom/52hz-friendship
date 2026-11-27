@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9fcfa">
+  <meta name="description" content="52Hz岛屿 · 我们的后会友期。抽一张友情签，聊聊我们喜欢怎样的友情。">
+  <title>我们的后会友期 · 52Hz岛屿</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="box.css">
+  <script defer src="deck.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="welcome">
+  <div class="island-background" aria-hidden="true"><i class="wash wash-a"></i><i class="wash wash-b"></i><i class="wash wash-yellow"></i><i class="sea sea-back"></i><i class="sea sea-front"></i></div>
+  <header class="site-header">
+    <button class="brand" data-go="welcome" aria-label="52Hz岛屿，回到开场"><img src="assets/logo.png" alt="52Hz岛屿" width="284" height="57"></button>
+    <nav class="main-nav" aria-label="活动环节">
+      <button data-go="welcome" class="active" aria-current="page">开场</button>
+      <button data-go="intro">认识彼此</button>
+      <button data-go="draw">友情抽签</button>
+      <button data-go="closing">朋友说明书</button>
+    </nav>
+    <div class="header-actions"><button class="text-button" id="manage-button">题库管理</button><button class="outline small" id="add-button"><span aria-hidden="true">＋</span> 添加题卡</button></div>
+  </header>
+  <main id="main">
+    <section class="page welcome-page active" id="page-welcome" aria-labelledby="welcome-title">
+      <h1 id="welcome-title" class="brush welcome-brush"><span class="sr-only">我们的后会友期</span><img src="assets/reference-welcome.png" alt="" aria-hidden="true"></h1>
+      <p class="welcome-subtitle">从慢回消息到独处充电，<br>聊聊我们喜欢怎样的友情。</p>
+      <div class="lottery-box hero-box" aria-hidden="true"><img class="box-back" src="assets/lottery-box.png" alt=""><div class="slips"><i></i><i></i><i></i><i></i></div><img class="box-front" src="assets/lottery-box.png" alt=""></div>
+      <div class="welcome-actions"><button class="primary start-button" id="start-button">开始小聚</button><button class="quiet-link" id="rules-button">查看活动约定</button></div>
+    </section>
+    <section class="page intro-page" id="page-intro" aria-labelledby="intro-title" hidden>
+      <div class="intro-content">
+        <div class="intro-copy">
+          <h1 id="intro-title" class="brush intro-brush"><span class="sr-only">认识彼此</span><img src="assets/reference-intro.png" alt="" aria-hidden="true"></h1>
+          <p class="section-subtitle">选一句，说说你自己</p>
+          <div class="paper-stack intro-prompts">
+            <button class="sentence accent-yellow" aria-pressed="false"><span>我心中的满分朋友是<span class="blank"></span>。</span></button>
+            <button class="sentence accent-mint" aria-pressed="false"><span>交朋友时，我最看重<span class="blank"></span>。</span></button>
+            <button class="sentence accent-blue" aria-pressed="false"><span>熟悉之后，你会发现我其实<span class="blank"></span>。</span></button>
+          </div>
+          <div class="section-actions"><button class="primary" data-go="draw">开始抽签</button><button class="outline" data-go="welcome">返回开场</button></div>
+        </div>
+        <img class="chairs-art" src="assets/chairs.png" alt="两张浅绿色椅子与一张放着信封和杯子的小圆桌">
+      </div>
+    </section>
+    <section class="page draw-page" id="page-draw" aria-labelledby="draw-title" hidden>
+      <div class="draw-layout">
+        <div class="question-column">
+          <h1 id="draw-title" class="brush draw-brush"><span class="sr-only">抽一签，聊聊友情</span><img src="assets/reference-draw.png" alt="" aria-hidden="true"></h1>
+          <div id="category-buttons" class="category-buttons" role="group" aria-label="选择题池"></div>
+          <article class="question-card" id="question-card" aria-live="polite" aria-atomic="true">
+            <div class="question-content" id="question-content">
+              <p id="card-title" class="card-title">一张友情签，一点新认识</p>
+              <p id="card-situation" class="card-situation waiting">选一个话题，<br>抽出第一张友情签。</p>
+              <p id="rating-prompt" class="rating-prompt">分数表达你的相处偏好，凭第一感觉就好。</p>
+              <div id="deep-question" class="deep-question" hidden><span>再聊一点</span><p id="deep-text"></p></div>
+              <p id="remaining-status" class="remaining-status"></p>
+            </div>
+          </article>
+          <div class="draw-tools">
+            <button class="box-button" id="box-draw-button" aria-label="从签盒抽一张题卡"><span class="lottery-box mini-box" aria-hidden="true"><img class="box-back" src="assets/lottery-box.png" alt=""><span class="slips"><i></i><i></i><i></i></span><img class="box-front" src="assets/lottery-box.png" alt=""></span></button>
+            <button class="primary" id="countdown-button" disabled>准备亮分</button>
+            <button class="outline" id="deep-button" aria-expanded="false" disabled>可选深聊</button>
+            <button class="outline" id="draw-button">抽一签</button>
+          </div>
+          <button id="skip-animation" class="skip-animation" hidden>跳过动画</button>
+        </div>
+        <aside class="score-panel" aria-labelledby="scores-title">
+          <div class="score-heading"><h2 id="scores-title">一起亮分</h2><button id="edit-names-button" class="quiet-link">编辑昵称</button></div>
+          <p class="score-note">0—10分</p>
+          <div class="score-labels" aria-hidden="true"><span>昵称</span><span>分数</span></div>
+          <div id="score-rows"></div>
+          <div id="no-names" class="no-names" hidden><p>先填好昵称，<br>就可以一起亮分了。</p><button class="outline small" id="setup-names-button">设置昵称</button></div>
+          <p class="score-hint">换题清空分数，昵称保留</p>
+        </aside>
+      </div>
+    </section>
+    <section class="page closing-page" id="page-closing" aria-labelledby="closing-title" hidden>
+      <h1 id="closing-title" class="brush closing-brush"><span class="sr-only">朋友使用说明书</span><img src="assets/reference-closing.png" alt="" aria-hidden="true"></h1>
+      <p class="section-subtitle">选一句，和大家说一说。</p>
+      <div class="paper-stack closing-prompts">
+        <div class="sentence accent-mint"><span>和我做朋友，你可以放心<span class="blank"></span>。</span></div>
+        <div class="sentence accent-blue"><span>如果我<span class="blank"></span>，你可以<span class="blank"></span>。</span></div>
+        <div class="sentence accent-yellow"><span>我表达在乎的方式是<span class="blank"></span>。</span></div>
+      </div>
+      <p class="closing-question">你愿意和新朋友一起做哪件小事？</p>
+      <button class="outline end-button" id="end-button">结束小聚</button>
+    </section>
+  </main>
+  <footer class="utility"><label><input type="checkbox" id="reduce-motion"> 简化动效</label><button id="fullscreen-button" class="quiet-link">全屏</button></footer>
+  <dialog id="names-dialog" class="dialog names-dialog" aria-labelledby="names-title">
+    <form id="names-form">
+      <div class="dialog-heading"><div><h2 id="names-title">设置参与者昵称</h2><p>按实际人数填写，最多 11 人。空位会自动隐藏。</p></div><button type="button" class="close-button" data-close aria-label="关闭昵称设置">×</button></div>
+      <div id="name-fields" class="name-fields"></div>
+      <div class="dialog-footer"><button type="button" class="quiet-link" id="skip-names">稍后填写</button><button class="primary" id="save-names-button" type="submit">保存并开始</button></div>
+    </form>
+  </dialog>
+  <dialog id="rules-dialog" class="dialog rules-dialog" aria-labelledby="rules-title">
+    <div class="dialog-heading"><h2 id="rules-title">今晚的活动约定</h2><button class="close-button" data-close aria-label="关闭活动约定">×</button></div>
+    <div class="rules-content"><p>所有分享都只代表个人感受，没有标准答案。</p><p>故事留在场内，不录音、不截图、不转述，尽量使用昵称。</p><p>任何题目都可以跳过，不用解释；摄像头自愿。</p><p class="rule-footnote">分数只表达“我是否适合这样的相处方式”。</p></div>
+    <div class="dialog-footer"><button class="primary" data-close>我知道了</button></div>
+  </dialog>
+  <dialog id="card-dialog" class="dialog drawer" aria-labelledby="card-editor-title">
+    <form id="card-form">
+      <div class="dialog-heading"><div><h2 id="card-editor-title">添加题卡</h2><button type="button" class="quiet-link" id="editor-bulk-button">批量添加</button></div><button type="button" class="close-button" data-close aria-label="关闭题卡编辑">×</button></div>
+      <input type="hidden" id="editing-id">
+      <label class="field">卡牌名称<input id="edit-title" required maxlength="80" placeholder="给这张题卡起个名字"></label>
+      <label class="field">友情情境<textarea id="edit-situation" required maxlength="1000" rows="4" placeholder="描述一个相处情境"></textarea></label>
+      <label class="field">可选深聊<textarea id="edit-followup" maxlength="1000" rows="3" placeholder="写一个延伸问题，也可以留空"></textarea></label>
+      <label class="field">话题分区<select id="edit-category"><option value="light">轻松聊聊</option><option value="daily">相处日常</option><option value="deep">边界与期待</option></select></label>
+      <label class="check-field"><input type="checkbox" id="edit-enabled" checked> 加入可抽题池</label>
+      <p id="card-error" class="form-error" role="alert"></p>
+      <div class="dialog-footer"><button type="button" class="outline" data-close>取消</button><button class="primary" type="submit">保存题卡</button></div>
+    </form>
+  </dialog>
+  <dialog id="library-dialog" class="dialog library-dialog" aria-labelledby="library-title">
+    <div class="dialog-heading"><div><h2 id="library-title">题库管理</h2><p id="library-summary"></p></div><button class="close-button" data-close aria-label="关闭题库管理">×</button></div>
+    <div class="library-tools"><input id="library-search" type="search" placeholder="搜索名称、情境或延伸问题" aria-label="搜索题卡"><select id="library-category" aria-label="筛选话题"><option value="all">全部话题</option><option value="light">轻松聊聊</option><option value="daily">相处日常</option><option value="deep">边界与期待</option></select></div>
+    <div class="library-actions"><button class="primary small" id="library-add">添加题卡</button><button class="outline small" id="library-bulk">批量添加</button><button class="outline small" id="import-file-button">导入题库</button><button class="outline small" id="export-button">导出题库</button></div>
+    <input type="file" id="import-file" accept=".json,.csv,.tsv,.txt,application/json,text/csv" hidden>
+    <div id="library-list" class="library-list"></div>
+    <div class="library-bottom"><span>题库和昵称保存在这台设备的浏览器中。</span><button id="reshuffle-button" class="quiet-link">重新洗签</button></div>
+  </dialog>
+  <dialog id="bulk-dialog" class="dialog bulk-dialog" aria-labelledby="bulk-title">
+    <div class="dialog-heading"><div><h2 id="bulk-title">批量添加题卡</h2><p>复制表格中的多行内容，或导入 JSON、CSV、TSV 文件。</p></div><button class="close-button" data-close aria-label="关闭批量添加">×</button></div>
+    <div id="paste-controls"><label class="field">没有分类的题目加入<select id="bulk-category"><option value="daily">相处日常</option><option value="light">轻松聊聊</option><option value="deep">边界与期待</option></select></label><label class="field">粘贴表格内容<textarea id="bulk-text" rows="7" placeholder="卡牌名称　友情情境　可选深聊　话题分区"></textarea></label><button class="outline small" id="preview-paste">预览内容</button></div>
+    <p id="bulk-error" class="form-error" role="alert"></p>
+    <div id="import-preview" class="import-preview" hidden><h3 id="import-summary"></h3><div id="preview-list"></div><fieldset class="import-mode"><legend>导入方式</legend><label><input type="radio" name="import-mode" value="append" checked> 追加到现有题库</label><label><input type="radio" name="import-mode" value="replace"> 替换整个题库</label></fieldset></div>
+    <div class="dialog-footer"><button class="outline" data-close>取消</button><button class="primary" id="confirm-import" disabled>确认导入</button></div>
+  </dialog>
+  <dialog id="confirm-dialog" class="dialog confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">请确认</h2><p id="confirm-message"></p><div class="dialog-footer"><button class="outline" id="confirm-cancel">取消</button><button class="primary" id="confirm-accept">确定</button></div>
+  </dialog>
+  <div id="countdown-overlay" class="countdown-overlay" hidden><div class="countdown-content"><p id="countdown-value" aria-live="assertive"></p><button id="cancel-countdown" class="outline small">取消倒数</button></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">请启用浏览器的 JavaScript，以使用抽签与手动亮分功能。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* The rear box, paper and front wall share one perspective and move together. */
+.lottery-box > .box-back { z-index: 0; }
+.lottery-box > .box-front {
+  z-index: 2;
+  /* Follow the front lip and right side of the approved box illustration. */
+  clip-path: polygon(19% 37%, 66% 42%, 80% 28%, 80% 77%, 19% 77%);
+}
+.lottery-box .slips { z-index: 1; }
+.lottery-box .slips i {
+  width: 15%;
+  height: 90%;
+  left: 27%;
+  bottom: 19%;
+  transform: rotate(-14deg);
+}
+.lottery-box .slips i:nth-child(2) {
+  left: 44%;
+  height: 95%;
+  bottom: 19%;
+  transform: rotate(1deg);
+}
+.lottery-box .slips i:nth-child(3) {
+  left: 60%;
+  height: 88%;
+  bottom: 12%;
+  transform: rotate(14deg);
+}
+.lottery-box .slips i:nth-child(4) {
+  left: 34%;
+  height: 80%;
+  bottom: 14%;
+  transform: rotate(-5deg);
+}
+.hero-box {
+  transform-origin: 50% 85%;
+  animation: welcome-sway 6s ease-in-out infinite;
+}
+@keyframes welcome-sway {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  85% { transform: rotate(-2.5deg); }
+  89% { transform: rotate(2.5deg); }
+  93% { transform: rotate(-1.5deg); }
+  97% { transform: rotate(.7deg); }
+}
