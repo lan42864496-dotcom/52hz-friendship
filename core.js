@@ -7,7 +7,7 @@
   const categories = [
     { id:'light', label:'轻松聊聊' }, { id:'daily', label:'相处日常' }, { id:'deep', label:'边界与期待' }
   ];
-  const aliases = { light:'light', daily:'daily', deep:'deep', '轻松聊聊':'light', '破冰':'light', '相处日常':'daily', '中间':'daily', '边界与期待':'deep', '敏感':'deep' };
+  const aliases = { light:'light', daily:'daily', deep:'deep', '轻松聊聊':'light', '破冰':'light', '相处日常':'daily', '中间':'daily', '边界与期待':'deep', '敏感':'deep', 'Easy chat':'light', 'Everyday friendship':'daily', 'Boundaries & hopes':'deep', '気軽な話':'light', '日々の付き合い':'daily', '境界線と期待':'deep', '가벼운 이야기':'light', '일상의 우정':'daily', '경계와 기대':'deep' };
   function category(value) {
     const result = aliases[String(value || '').trim()];
     if (!result) throw new Error('请选择有效的话题分区');
@@ -75,7 +75,7 @@
       const row = cells.map(x=>x.trim());
       if (row.every(x=>!x)) continue;
       if (aliases[row[0]] && row.slice(1).every(x=>!x)) { group = category(row[0]); continue; }
-      if (/^(卡牌|卡牌名称|名称|标题|title)$/i.test(row[0]) && /情境|内容|situation/i.test(row[1] || '')) continue;
+      if (/^(卡牌|卡牌名称|名称|标题|title|card title|カード名|카드 제목)$/i.test(row[0]) && /情境|内容|situation|scenario|場面|シチュエーション|상황/i.test(row[1] || '')) continue;
       list.push({title:row[0].replace(/^\d{1,3}[\s、.．-]+/,''), situation:row[1] || '', followup:row[2] || '', category:row[3] || group});
     }
     return normalizeCards(list);

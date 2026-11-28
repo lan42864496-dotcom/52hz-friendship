@@ -1,0 +1,34 @@
+.site-header{grid-template-columns:auto 1fr auto auto;gap:20px}
+.language-select{appearance:none;font:inherit;font-size:15px;color:var(--ink);background-color:#fff;border:1px solid #a9d9d2;border-radius:11px;min-height:42px;width:112px;padding:9px 30px 9px 12px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#4b7879 50%),linear-gradient(135deg,#4b7879 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.language-select:focus-visible{outline:3px solid #71c7bc;outline-offset:3px}
+html:not([lang="zh-CN"]) body{font-family:system-ui,-apple-system,"Segoe UI","Yu Gothic","Meiryo","Malgun Gothic",sans-serif}
+html:not([lang="zh-CN"]) .brush{overflow:visible;aspect-ratio:auto;max-height:none;height:auto;mix-blend-mode:normal}
+html:not([lang="zh-CN"]) .brush img{display:none}
+html:not([lang="zh-CN"]) .brush .sr-only{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;display:block;color:var(--ink);font-weight:750;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+html:not([lang="zh-CN"]) .welcome-brush{width:min(88vw,850px);text-align:center}
+html:not([lang="zh-CN"]) .closing-brush{text-align:center}
+html:not([lang="zh-CN"]) .welcome-brush .sr-only{font-family:Georgia,"Yu Mincho","Noto Serif CJK JP","Batang",serif;font-size:clamp(42px,7vw,100px)}
+html:not([lang="zh-CN"]) .intro-brush,html:not([lang="zh-CN"]) .closing-brush{width:100%}
+html:not([lang="zh-CN"]) .intro-brush .sr-only,html:not([lang="zh-CN"]) .closing-brush .sr-only{font-family:Georgia,"Yu Mincho","Batang",serif;font-size:clamp(36px,4.6vw,68px);line-height:1.18}
+html:not([lang="zh-CN"]) .draw-brush{width:100%}
+html:not([lang="zh-CN"]) .draw-brush .sr-only{font-family:Georgia,"Yu Mincho","Batang",serif;font-size:clamp(32px,3.7vw,59px);line-height:1.2}
+html:not([lang="zh-CN"]) .sentence{font-size:clamp(20px,2vw,31px);line-height:1.55}
+html:not([lang="zh-CN"]) .blank{width:3em;max-width:35%;vertical-align:baseline}
+html:not([lang="zh-CN"]) .closing-prompts .sentence{font-size:clamp(20px,2.2vw,34px);padding:19px 25px;line-height:1.6}
+html:not([lang="zh-CN"]) .closing-question{font-size:clamp(25px,2.8vw,42px);text-wrap:balance}
+html:not([lang="zh-CN"]) .main-nav{gap:clamp(16px,2vw,30px)}
+html:not([lang="zh-CN"]) .main-nav button{font-size:clamp(14px,1.2vw,18px)}
+html:not([lang="zh-CN"]) .card-situation{font-size:clamp(24px,2.4vw,37px);line-height:1.5;overflow-wrap:break-word;word-break:normal}
+html:not([lang="zh-CN"]) .card-situation.waiting{font-size:clamp(27px,2.8vw,42px)}
+html:not([lang="zh-CN"]) .rating-prompt{font-size:clamp(18px,1.6vw,25px)}
+html:not([lang="zh-CN"]) .category-button{white-space:normal;font-size:clamp(15px,1.3vw,20px);line-height:1.3}
+html:not([lang="zh-CN"]) .draw-tools button:not(.box-button){white-space:normal;font-size:clamp(16px,1.4vw,22px)}
+html:not([lang="zh-CN"]) .score-heading{flex-wrap:wrap;gap:6px}
+html:not([lang="zh-CN"]) .score-heading h2{font-size:22px;white-space:normal}
+html:not([lang="zh-CN"]) .score-heading .quiet-link{font-size:14px}
+html:not([lang="zh-CN"]) .score-hint{font-size:14px}
+html:not([lang="zh-CN"]) .question-content{gap:16px}
+@media(min-width:1401px){.brand{width:clamp(190px,16vw,240px)}.header-actions{gap:14px}.header-actions .text-button{font-size:16px}.header-actions .small{font-size:15px;padding:9px 13px}}
+@media(max-width:1400px) and (min-width:801px){:root{--header-height:128px}.site-header{grid-template-columns:1fr auto auto;grid-template-rows:55px 40px;gap:4px 20px;padding-top:8px;padding-bottom:8px}.brand{width:220px}.main-nav{grid-row:2;grid-column:1/-1;justify-content:center;gap:45px}.main-nav button::after{bottom:0}.header-actions{grid-row:1;grid-column:2}.language-select{grid-row:1;grid-column:3}.main-nav button{font-size:18px}}
+@media(max-width:800px){:root{--header-height:170px}.site-header{grid-template-columns:1fr auto;grid-template-rows:48px 34px 46px;gap:3px 10px;padding:8px 16px}.brand{width:175px;grid-row:1;grid-column:1}.language-select{grid-row:1;grid-column:2;width:106px;min-height:38px;font-size:14px}.header-actions{grid-row:2;grid-column:1/-1;justify-self:end;gap:18px}.header-actions .text-button{font-size:14px;padding:5px 0}.header-actions .small{min-height:32px;padding:5px 10px}.main-nav{grid-row:3;grid-column:1/-1;gap:0;justify-content:space-between}.main-nav button,html:not([lang="zh-CN"]) .main-nav button{font-size:14px;white-space:normal;line-height:1.25;padding:6px 5px;max-width:26%}.main-nav button::after{bottom:0}html:not([lang="zh-CN"]) .main-nav{gap:0}html:not([lang="zh-CN"]) .welcome-page{height:auto;min-height:calc(100svh - var(--header-height));gap:12px}html:not([lang="zh-CN"]) .welcome-brush .sr-only{font-size:clamp(40px,8vw,66px)}html:not([lang="zh-CN"]) .welcome-subtitle{font-size:18px}html:not([lang="zh-CN"]) .welcome-subtitle br{display:none}html:not([lang="zh-CN"]) .intro-brush .sr-only,html:not([lang="zh-CN"]) .closing-brush .sr-only{font-size:clamp(32px,6vw,48px)}html:not([lang="zh-CN"]) .draw-brush .sr-only{font-size:clamp(30px,6vw,44px)}html:not([lang="zh-CN"]) .intro-page .section-subtitle{font-size:19px}html:not([lang="zh-CN"]) .sentence,html:not([lang="zh-CN"]) .closing-prompts .sentence{font-size:20px;padding:20px 17px}html:not([lang="zh-CN"]) .card-situation{font-size:25px}html:not([lang="zh-CN"]) .category-button{font-size:14px}html:not([lang="zh-CN"]) .question-content{gap:16px}html:not([lang="zh-CN"]) .score-heading h2{font-size:24px}html:not([lang="zh-CN"]) .draw-tools button:not(.box-button){font-size:15px}html:not([lang="zh-CN"]) .closing-question{font-size:26px}}
+@media(max-height:790px) and (min-width:801px){html:not([lang="zh-CN"]) .welcome-brush .sr-only{font-size:clamp(48px,6vw,78px)}html:not([lang="zh-CN"]) .welcome-page{min-height:540px}html:not([lang="zh-CN"]) .draw-page{height:auto;min-height:calc(100svh - var(--header-height))}html:not([lang="zh-CN"]) .draw-brush .sr-only{font-size:38px}html:not([lang="zh-CN"]) .question-card{min-height:290px}html:not([lang="zh-CN"]) .card-situation{font-size:29px}html:not([lang="zh-CN"]) .closing-page{min-height:600px}html:not([lang="zh-CN"]) .closing-prompts .sentence{font-size:27px}}

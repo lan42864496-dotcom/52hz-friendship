@@ -9,8 +9,11 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="box.css">
+  <link rel="stylesheet" href="languages.css">
   <script defer src="deck.js"></script>
   <script defer src="core.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="localize.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body data-page="welcome">
@@ -24,6 +27,7 @@
       <button data-go="closing">朋友说明书</button>
     </nav>
     <div class="header-actions"><button class="text-button" id="manage-button">题库管理</button><button class="outline small" id="add-button"><span aria-hidden="true">＋</span> 添加题卡</button></div>
+    <select id="language-select" class="language-select" aria-label="切换语言"><option value="zh-CN" lang="zh-CN">中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option></select>
   </header>
   <main id="main">
     <section class="page welcome-page active" id="page-welcome" aria-labelledby="welcome-title">
@@ -105,7 +109,7 @@
     <div class="dialog-footer"><button class="primary" data-close>我知道了</button></div>
   </dialog>
   <dialog id="card-dialog" class="dialog drawer" aria-labelledby="card-editor-title">
-    <form id="card-form">
+    <form id="card-form" novalidate>
       <div class="dialog-heading"><div><h2 id="card-editor-title">添加题卡</h2><button type="button" class="quiet-link" id="editor-bulk-button">批量添加</button></div><button type="button" class="close-button" data-close aria-label="关闭题卡编辑">×</button></div>
       <input type="hidden" id="editing-id">
       <label class="field">卡牌名称<input id="edit-title" required maxlength="80" placeholder="给这张题卡起个名字"></label>
